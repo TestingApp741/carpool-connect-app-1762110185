@@ -1,0 +1,29 @@
+<body style="font-family:sans-serif; margin:2rem; background:#f9f9f9; color:#222;">
+  <h1 style="font-weight:600; margin-bottom:1rem;">Quick Test</h1>
+  <button id="checkBtn" style="padding:0.5rem 1rem; font-size:1rem; cursor:pointer; border:none; background:#007bff; color:#fff; border-radius:4px;">
+    Check API Status
+  </button>
+  <pre id="result" style="margin-top:1rem; padding:1rem; background:#fff; border:1px solid #ccc; border-radius:4px; max-width:600px; white-space:pre-wrap; word-wrap:break-word;"></pre>
+
+  <script>
+    const btn = document.getElementById('checkBtn');
+    const result = document.getElementById('result');
+
+    async function fetchStatus() {
+      result.textContent = 'Loading...';
+      try {
+        const res = await fetch('/api/status', {cache: 'no-store'});
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        result.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    btn.addEventListener('click', fetchStatus);
+
+    // Optional: auto-call on page load
+    fetchStatus();
+  </script>
+</body>

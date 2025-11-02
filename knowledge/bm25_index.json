@@ -1,0 +1,18 @@
+{
+  "documents": [
+    {
+      "doc_id": "doc::5d634992c6bec67c70d647b1391a72438eac7e91",
+      "path": "data/github:240035765/6da36f44/app.py",
+      "language": "py",
+      "text": "import os\nimport logging\nfrom flask import Flask, send_from_directory, jsonify\nfrom flask_cors import CORS\n\napp = Flask(__name__, static_folder='.')\nCORS(app)\n\nlogging.basicConfig(level=logging.INFO, format='[%(asctime)s] %(levelname)s - %(message)s')\n\n@app.route('/')\ndef serve_index():\n    logging.info(\"Serving test_index.html\")\n    return send_from_directory('.', 'test_index.html')\n\n@app.route('/api/status')\ndef api_status():\n    logging.info(\"Status API called\")\n    status_payload = {\n        \"app\": \"Carpool Mobile Backend\",\n        \"status\": \"running\",\n        \"version\": \"0.1.0\",\n        \"description\": \"Quick test mode API endpoint\"\n    }\n    return jsonify(status_payload)\n\nif __name__ == '__main__':\n    host = os.getenv('CARPOOL_APP_HOST', '0.0.0.0')\n    port = int(os.getenv('CARPOOL_APP_PORT', 8000))\n    logging.info(f\"Starting Flask app on {host}:{port}\")\n    app.run(host=host, port=port)",
+      "updated_at": "2025-11-02T19:02:30.869675+00:00"
+    },
+    {
+      "doc_id": "doc::a85e6c2e8fe9ef6b2338f81bb10e052c6cb0dfdb",
+      "path": "data/github:240035765/6da36f44/test_index.html",
+      "language": "html",
+      "text": "<body style=\"font-family:sans-serif; margin:2rem; background:#f9f9f9; color:#222;\">\n  <h1 style=\"font-weight:600; margin-bottom:1rem;\">Quick Test</h1>\n  <button id=\"checkBtn\" style=\"padding:0.5rem 1rem; font-size:1rem; cursor:pointer; border:none; background:#007bff; color:#fff; border-radius:4px;\">\n    Check API Status\n  </button>\n  <pre id=\"result\" style=\"margin-top:1rem; padding:1rem; background:#fff; border:1px solid #ccc; border-radius:4px; max-width:600px; white-space:pre-wrap; word-wrap:break-word;\"></pre>\n\n  <script>\n    const btn = document.getElementById('checkBtn');\n    const result = document.getElementById('result');\n\n    async function fetchStatus() {\n      result.textContent = 'Loading...';\n      try {\n        const res = await fetch('/api/status', {cache: 'no-store'});\n        if (!res.ok) throw new Error(`HTTP ${res.status}`);\n        const data = await res.json();\n        result.textContent = JSON.stringify(data, null, 2);\n      } catch (e) {\n        result.textContent = 'Error: ' + e.message;\n      }\n    }\n\n    btn.addEventListener('click', fetchStatus);\n\n    // Optional: auto-call on page load\n    fetchStatus();\n  </script>\n</body>",
+      "updated_at": "2025-11-02T19:02:46.619441+00:00"
+    }
+  ]
+}
